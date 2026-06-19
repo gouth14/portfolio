@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Published Books | Goutham Varma Ellanti</title>
+    <meta name="description"
+        content="Explore books published by Goutham Varma Ellanti — spanning self-help, devotional literature, and inspiring storytelling, available on Amazon Kindle and more.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ============================================================
+           BOOKS PAGE — LOCAL OVERRIDES & UNIQUE STYLES
+           ============================================================ */
+
+        /* Hero — warm amber/gold gradient to differentiate from apps page */
+        .books-page-hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #0d2547 60%, #1a1030 100%);
+            padding-top: calc(var(--header-height) + 50px);
+            padding-bottom: 60px;
+            color: var(--text-light);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .books-page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(229, 169, 59, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.05) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        /* Floating decorative book icon */
+        .books-page-hero::after {
+            content: '📚';
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 7rem;
+            opacity: 0.06;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .books-page-hero h1 {
+            color: var(--text-light);
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .books-page-hero p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            max-width: 620px;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stat badges below hero description */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-stat-badge {
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition-fast);
+        }
+
+        .hero-stat-badge:hover {
+            background-color: rgba(229, 169, 59, 0.12);
+            border-color: rgba(229, 169, 59, 0.4);
+            color: var(--accent-gold);
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           BOOKS GRID
+           ============================================================ */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        /* ============================================================
+           BOOK CARD — richer design vs. apps play-card
+           ============================================================ */
+        .book-card {
+            background-color: var(--bg-white);
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(229, 169, 59, 0.3);
+            box-shadow: var(--hover-shadow);
+        }
+
+        /* Shimmer accent on top edge */
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), #cb9229, var(--accent-gold));
+            background-size: 200% 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Cover Image Area */
+        .book-cover-area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .book-card:hover .book-cover-img {
+            transform: scale(1.04);
+        }
+
+        /* Publisher badge overlay */
+        .book-publisher-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background-color: rgba(5, 22, 46, 0.82);
+            color: var(--accent-gold);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(229, 169, 59, 0.3);
+        }
+
+        /* Card Body */
+        .book-card-body {
+            padding: 22px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-genre-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--color-purple);
+            margin-bottom: 10px;
+        }
+
+        .book-genre-tag.genre-selfhelp {
+            color: var(--color-blue);
+        }
+
+        .book-genre-tag.genre-devotional {
+            color: #f97316;
+        }
+
+        .book-genre-tag.genre-story {
+            color: var(--color-green);
+        }
+
+        .book-genre-tag.genre-fiction {
+            color: var(--color-purple);
+        }
+
+        .book-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .book-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted-theme);
+            line-height: 1.65;
+            flex-grow: 1;
+            margin-bottom: 18px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Action buttons row */
+        .book-card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-book-buy {
+            flex: 1;
+            background-color: var(--primary-navy);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-book-buy:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        .btn-book-details {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted-theme);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-book-details:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Animation: fade-in on load */
+        @keyframes bookFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .book-card:nth-child(1) {
+            animation: bookFadeIn 0.5s 0.05s ease both;
+        }
+
+        .book-card:nth-child(2) {
+            animation: bookFadeIn 0.5s 0.15s ease both;
+        }
+
+        .book-card:nth-child(3) {
+            animation: bookFadeIn 0.5s 0.25s ease both;
+        }
+
+        .book-card:nth-child(4) {
+            animation: bookFadeIn 0.5s 0.35s ease both;
+        }
+
+        .book-card:nth-child(5) {
+            animation: bookFadeIn 0.5s 0.45s ease both;
+        }
+
+        .book-card:nth-child(6) {
+            animation: bookFadeIn 0.5s 0.55s ease both;
+        }
+
+        /* ============================================================
+           SECTION INTRO ROW
+           ============================================================ */
+        .books-section-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .books-section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .books-section-label h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-title);
+        }
+
+        .section-label-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(229, 169, 59, 0.12);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .book-count-badge {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .books-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .books-page-hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .books-section-intro {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-text">GOUTHAM VARMA ELLANTI</a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation"
+                aria-controls="primaryNavigation">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <nav class="nav-links" id="primaryNavigation">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about-experience" class="nav-link">About</a></li>
+                    <li><a href="index.html#about-experience" class="nav-link">Experience</a></li>
+                    <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+                    <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="btn-download-resume" id="downloadResumeBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download Resume
+            </button>
+        </div>
+    </header>
+
+    <!-- Books Page Hero Section -->
+    <section class="books-page-hero">
+        <h1>Published Books</h1>
+        <p>A curated collection of books authored and published by Goutham Varma Ellanti — from self-help and
+            devotional literature to inspiring stories for all ages.</p>
+
+        <div class="hero-stats">
+            <span class="hero-stat-badge">
+                <span class="badge-dot"></span>
+                Available on Amazon Kindle
+            </span>
+            <span class="hero-stat-badge">
+                <span class="badge-dot"></span>
+                Multiple Genres
+            </span>
+            <span class="hero-stat-badge">
+                <span class="badge-dot"></span>
+                Self-Published Author
+            </span>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        <!-- Section Intro Row -->
+        <div class="books-section-intro">
+            <div class="books-section-label">
+                <div class="section-label-icon">
+                    <!-- Book SVG icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </div>
+                <h2>All Published Books</h2>
+                <span class="book-count-badge">15 Titles</span>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="books-grid" id="booksGrid">
+
+            <!-- BOOK 1: Body Language -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book1.webp" alt="Learn Body Language" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Learn Body Language: Simple and Easy Learning</h3>
+                    <p class="book-card-desc">An in-depth exploration of body language covering posture, gestures,
+                        facial expressions, eye contact, and practical interpretation for everyday communication.</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in/dp/B0BVGSRS71" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="positive-thinking">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 2: Sri Lalitha Stotravani -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book2.webp" alt="Sri Lalitha Stotravani" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Store</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-devotional">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Devotional
+                    </span>
+                    <h3 class="book-card-title">Sri Lalitha Stotravani – శ్రీ లలితా స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">A devotional Telugu eBook featuring traditional stotras, shlokas, and
+                        namavalis dedicated to Goddess Lalitha Tripurasundari — the supreme embodiment of divine
+                        beauty, grace, and Shakti.</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in/dp/B0GNP9DHY9" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="success-mindset">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 3: Timmy and the Quest for Friendship -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book3.webp" alt="Timmy and the Quest for Friendship" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Store</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-story">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Story Book
+                    </span>
+                    <h3 class="book-card-title">Timmy and the Quest for Friendship: An Adventure of Courage and Hope
+                    </h3>
+                    <p class="book-card-desc">A heartwarming story about young Timmy who sets out on a dangerous
+                        journey with friends to save their world from darkness — a tale of courage, hope, and the
+                        power of true friendship.</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.com/dp/B0BVT3QXJH" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="focus-discipline">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 4: SRI VINAYAKA STOTRAMAALA: A Treasury of Lord Ganesha Hymns -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-focus.png" alt="The Power of Focus" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Devotional
+                    </span>
+                    <h3 class="book-card-title">SRI VINAYAKA STOTRAMAALA: A Treasury of Lord Ganesha Hymns</h3>
+                    <p class="book-card-desc">-----------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-focus">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 5: Learn Women in Leadership: simple and easy learning -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-power.png" alt="Power Mindset" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Learn Women in Leadership: simple and easy learning</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-power">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 6:SUBRAHMANYA STOTRAMAALA: శ్రీ సుబ్రహ్మణ్య స్తోత్రాలు -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-success.png" alt="Success Blueprints" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">SUBRAHMANYA STOTRAMAALA: శ్రీ సుబ్రహ్మణ్య స్తోత్రాలు</h3>
+                    <p class="book-card-desc">-------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-success">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 7: How To Crack Interviews: simple and easy learning -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-success.png" alt="Success Blueprints" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">How To Crack Interviews: simple and easy learning</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-success">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 8: Sri Lakshmi Stotravani – శ్రీ లక్ష్మీ స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-success.png" alt="Success Blueprints" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Lakshmi Stotravani – శ్రీ లక్ష్మీ స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-success">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 9: Sri Durga Stotravani – శ్రీ దుర్గా స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book1.webp" alt="Learn Body Language" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Durga Stotravani – శ్రీ దుర్గా స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in/dp/B0BVGSRS71" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="positive-thinking">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 10: Devi Stotravani - దేవి స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book2.webp" alt="Sri Lalitha Stotravani" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Store</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-devotional">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Devotional
+                    </span>
+                    <h3 class="book-card-title">Devi Stotravani - దేవి స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">-------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in/dp/B0GNP9DHY9" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="success-mindset">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 11: Sri Nataraja Stotravani - శ్రీ నటరాజ స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book3.webp" alt="Timmy and the Quest for Friendship" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Store</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-story">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Story Book
+                    </span>
+                    <h3 class="book-card-title">Sri Nataraja Stotravani - శ్రీ నటరాజ స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.com/dp/B0BVT3QXJH" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="focus-discipline">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 12: Sri Dakshinamurthy Stotravani – శ్రీ దక్షిణామూర్తి స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-focus.png" alt="The Power of Focus" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Dakshinamurthy Stotravani – శ్రీ దక్షిణామూర్తి స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-focus">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 13: Sri Shiva Stotravani - శ్రీ శివ స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-power.png" alt="Power Mindset" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Shiva Stotravani - శ్రీ శివ స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-power">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 14: Sri Ganesha Stotras – శ్రీ గణేశ స్తోత్రాలు -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-success.png" alt="Success Blueprints" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Ganesha Stotras – శ్రీ గణేశ స్తోత్రాలు</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-success">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 15: Sri Subrahmanya Stotravani - శ్రీ సుబ్రహ్మణ్య స్తోత్రవాణి -->
+            <div class="book-card">
+                <div class="book-cover-area">
+                    <img src="assets/book-success.png" alt="Success Blueprints" class="book-cover-img">
+                    <span class="book-publisher-badge">Amazon Kindle</span>
+                </div>
+                <div class="book-card-body">
+                    <span class="book-genre-tag genre-selfhelp">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Self-Help
+                    </span>
+                    <h3 class="book-card-title">Sri Subrahmanya Stotravani - శ్రీ సుబ్రహ్మణ్య స్తోత్రవాణి</h3>
+                    <p class="book-card-desc">--------------------------------</p>
+                    <div class="book-card-actions">
+                        <a href="https://www.amazon.in" target="_blank" class="btn-book-buy">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            Buy on Amazon
+                        </a>
+                        <button class="btn-book-details open-book-modal" data-book="book-success">Details</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div><!-- /books-grid -->
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                <p>&copy; 2026 Goutham Varma Ellanti. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-card detail-modal-card">
+            <button class="modal-close-btn" id="closeDetailsModal" aria-label="Close modal">&times;</button>
+            <div id="detailsModalContent">
+                <!-- Injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Extended book details for this page's additional titles
+        document.addEventListener('DOMContentLoaded', () => {
+            const extraBooks = {
+                'book-focus': {
+                    title: 'The Power of Focus: Clarity, Discipline & Unstoppable Drive',
+                    category: 'Self-Help Book on Amazon Kindle',
+                    desc: 'A practical guide to mastering deep focus and building unshakeable discipline. Packed with proven techniques to eliminate distractions, set crystal-clear goals, and systematically unlock your peak productivity — one focused day at a time.',
+                    linkText: 'Find on Amazon Kindle',
+                    url: 'https://www.amazon.in'
+                },
+                'book-power': {
+                    title: 'Power Mindset: Think, Act & Win Like a Champion',
+                    category: 'Self-Help Book on Amazon Kindle',
+                    desc: 'Unlock the champions-mentality and reshape how you think, act, and lead. Drawing on the psychology of high performers, this book gives you actionable frameworks to shift your thinking, own your decisions, and achieve lasting, meaningful success.',
+                    linkText: 'Find on Amazon Kindle',
+                    url: 'https://www.amazon.in'
+                },
+                'book-success': {
+                    title: 'Success Blueprints: Habits, Goals & the Art of Getting There',
+                    category: 'Self-Help Book on Amazon Kindle',
+                    desc: 'A step-by-step blueprint for building success-driven habits and goal systems. Reveals the exact daily routines and mental models used by top achievers to turn ambitious dreams into tangible, real-world results.',
+                    linkText: 'Find on Amazon Kindle',
+                    url: 'https://www.amazon.in'
+                }
+            };
+
+            // Inject extra book data into the global portfolioDetails if it exists
+            // This fires after script.js has run, so portfolioDetails might not be in scope.
+            // We handle all open-book-modal clicks fresh here for the extra titles.
+            const detailsModal = document.getElementById('detailsModal');
+            const detailsContent = document.getElementById('detailsModalContent');
+
+            function openModal(modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function injectExtra(item) {
+                if (!item || !detailsContent) return;
+                detailsContent.innerHTML = `
+                    <div class="detail-modal-header">
+                        <h2>${item.title}</h2>
+                        <span class="detail-modal-tag">${item.category}</span>
+                    </div>
+                    <div class="detail-modal-body">
+                        <p>${item.desc}</p>
+                    </div>
+                    <div class="detail-modal-actions">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-primary">${item.linkText}</a>
+                        <button class="btn-secondary" onclick="document.getElementById('closeDetailsModal').click()">Close Details</button>
+                    </div>
+                `;
+            }
+
+            // Handle extra books (book-focus, book-power, book-success) that aren't in script.js
+            document.querySelectorAll('.open-book-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-book');
+                    if (extraBooks[key]) {
+                        injectExtra(extraBooks[key]);
+                        openModal(detailsModal);
+                    }
+                    // script.js handles the rest (positive-thinking, success-mindset, focus-discipline)
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
